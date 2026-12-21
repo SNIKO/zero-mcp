@@ -37,6 +37,7 @@
 - HTTP server binds to `host` (default `localhost`), `port` (default `3000`), and `path` (default `/mcp`).
 - JSON-RPC methods implemented: `initialize`, `tools/list`, `tools/call`, and a lightweight `ping` for health checks.
 - Tool schemas rely on Zod and are converted to JSON Schema via `zod-to-json-schema`, returned to clients as `inputSchema` per the MCP spec.
+- Optional tool `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) are returned unchanged in `tools/list` and omitted when not set.
 - Responses currently support content items of type `text`, `image`, or `resource`.
 
 ## Hooks

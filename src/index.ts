@@ -10,6 +10,7 @@ export type {
   ToolResponseContent,
   ToolInput,
   ServerHooks,
+  ToolAnnotations,
   ToolDefinition,
   ToolHandler,
 } from './types.js';

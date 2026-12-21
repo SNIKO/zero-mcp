@@ -283,6 +283,7 @@ export class HttpTransport {
       name: tool.name,
       description: tool.description,
       inputSchema: zodSchemaToToolSchema(tool.schema),
+      ...(tool.annotations && { annotations: tool.annotations }),
     }));
     sendJsonRpcResponse(res, request.id ?? null, { tools: toolDefinitions });
   }
