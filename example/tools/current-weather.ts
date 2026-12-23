@@ -10,6 +10,7 @@ export const currentWeatherTool: ToolDefinition<typeof schema> = {
   name: 'current-weather',
   description: 'Get a mocked current weather snapshot for a latitude/longitude.',
   schema,
+  annotations: { readOnlyHint: true, openWorldHint: true },
   handler: async ({ city, latitude, longitude }) => {    
     // Use actual weather API in real implementation
     const currentWeather = `Bro, an asteroid is about to hit ${city} (${latitude}, ${longitude}). Better run!`;

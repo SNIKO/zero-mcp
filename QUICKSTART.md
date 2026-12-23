@@ -69,11 +69,24 @@ server.tool({
   name: string,
   description?: string,
   schema: ZodSchema<T>,
+  annotations?: ToolAnnotations,
   handler: (input: T) => Promise<ToolResponseContent[]> | ToolResponseContent[],
 });
 ```
 
 Call `server.tool` once per tool you need to expose.
+
+`annotations` are optional MCP behaviour hints (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) returned unchanged in `tools/list`. Omit them to leave the tool definition as before:
+
+```typescript
+server.tool({
+  name: 'delete-file',
+  description: 'Delete a file.',
+  schema: z.object({ path: z.string() }),
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+  handler: async ({ path }) => [{ type: 'text', text: `Deleted ${path}` }],
+});
+```
 
 ### Server Methods
 

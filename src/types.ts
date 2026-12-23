@@ -26,6 +26,18 @@ export type ToolHandler<T> = (
 ) => ToolResponseContent[] | Promise<ToolResponseContent[]>;
 
 /**
+ * Optional hints describing a tool's behaviour, returned to clients in `tools/list`.
+ * Clients must treat them as untrusted hints, not security guarantees.
+ */
+export interface ToolAnnotations {
+  title?: string;
+  readOnlyHint?: boolean;
+  destructiveHint?: boolean;
+  idempotentHint?: boolean;
+  openWorldHint?: boolean;
+}
+
+/**
  * Declarative description of a Model Context Protocol tool. The provided Zod schema
  * is automatically converted to JSON schema used by MCP tools api.
  */
@@ -33,6 +45,7 @@ export interface ToolDefinition<TSchema extends ZodTypeAny> {
   name: string;
   description?: string;
   schema: TSchema;
+  annotations?: ToolAnnotations;
   handler: ToolHandler<z.infer<TSchema>>;
 }
 

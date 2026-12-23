@@ -28,7 +28,8 @@
     "dev": "tsc --watch",
     "lint": "tsc --noEmit",
     "example": "npm run build && tsc -p tsconfig.example.json && node dist/example/server.js",
-    "prepublish": "npm run lint && npm run build"
+    "prepublish": "npm run lint && npm run build",
+    "test": "vitest run"
   },
   "keywords": [
     "mcp",
@@ -55,7 +56,8 @@
     "eslint-plugin-prettier": "^5.5.7",
     "prettier": "^3.9.10",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=18.0.0"
